@@ -64,7 +64,9 @@ Run `python check_note.py` alongside this TeX file to recompute the table from t
 
 ## How the pairs were found
 
-Mike Cannon directed an AI coding agent to develop the search and verification programs. An RTX 4090 searched for words with complementary periodic autocorrelations. At lengths 35, 38 and 44, grouping positions into columns made it possible to reject incompatible pairs before trying the orderings within each column. At length 41, reflection symmetry reduced the search to counting agreements at each shift.
+I chose ternary Legendre pairs for this project because a proposed solution can be checked exactly. Before moving to an open length, I required the verifier to prove the published length-32 example in Lean and the search to recover a pair at that length. At length 38, I chose to relax the symmetry restrictions on the 19-column arrangements and use the RTX 4090 to exhaust the orderings within each candidate's columns. I then extended the investigation beyond lengths 35 and 38. I used AI assistance to implement the searches and formalize the verification.
+
+At lengths 35, 38 and 44, grouping positions into columns made it possible to reject incompatible pairs before trying the orderings within each column. At length 41, reflection symmetry reduced the search to counting agreements at each shift.
 
 | Length | Search method and code | Successful run | Lean proof |
 |---|---|---|---|
