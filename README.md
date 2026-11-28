@@ -1,6 +1,6 @@
 # Ternary Legendre pairs of lengths 35, 38, 41 and 44
 
-Mike Cannon · Corrected version 1.1.0 · 28 November 2026 · [Zenodo preprint and DOI](https://doi.org/10.5281/zenodo.24631477) · [PDF](pairs35-44.pdf) · [TeX](pairs35-44.tex)
+Mike Cannon · Corrected version 1.1.0 · 28 November 2026 · [Original Zenodo record with correction](https://doi.org/10.5281/zenodo.24630538) · [PDF](pairs35-44.pdf) · [TeX](pairs35-44.tex)
 
 ## Abstract
 
