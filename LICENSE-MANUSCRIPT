@@ -1,0 +1,9 @@
+Ternary Legendre pairs of lengths 35, 38, 41 and 44
+Copyright (c) 2026 Mike Cannon
+
+The manuscript, in TeX and PDF form, is licensed under the Creative Commons
+Attribution 4.0 International License (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+The Python and Lean verification code is licensed under the MIT License.
+See LICENSE-CODE.
