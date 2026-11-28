@@ -1,10 +1,14 @@
 # Ternary Legendre pairs of lengths 35, 38, 41 and 44
 
-Mike Cannon · 28 November 2026 · [Zenodo preprint and DOI](https://doi.org/10.5281/zenodo.24630538) · [PDF](pairs35-44.pdf) · [TeX](pairs35-44.tex)
+Mike Cannon · Corrected version 1.1.0 · 28 November 2026 · [Zenodo preprint and DOI](https://doi.org/10.5281/zenodo.24631477) · [PDF](pairs35-44.pdf) · [TeX](pairs35-44.tex)
 
 ## Abstract
 
-We exhibit ternary Legendre pairs of lengths 35, 38, 41 and 44. Kotsireas, Liu and Winterhof identified 35 and 38 as the two smallest open cases. Together with their results, the four examples establish existence for every admissible length through 44. Each certificate consists of two exponent words and can be verified by integer counting.
+We give computational rediscoveries of ternary Legendre pairs at lengths 35, 38, 41 and 44, along with search records, an integer-counting check and Lean proofs for the displayed words. Earlier public constructions already established existence at all four lengths.
+
+## Priority correction
+
+Version 1.0 omitted earlier public constructions. Kotsireas, Liu and Winterhof listed 35 and 38 as open on 23 November 2026 [1]. On 25 November, Moreno-Mejía and Jiménez-Hernández deposited pairs at 35, 41 and 44 [2], and Wu deposited a length-35 pair with a Lean certificate [3]. A further length-35 witness appeared in a public GitHub issue on 26 November [4]. Hamor's 27 November census release includes explicit length-38 representatives [5]. Together with the examples through 32 in [1], these results already established existence at every admissible length through 44 before this paper appeared on 28 November.
 
 Let $n\ge 2$ and $\omega=e^{2\pi i/3}$. Write a ternary word as $(\omega^{a_j})_{j=0}^{n-1}$, with exponents in $\{0,1,2\}$ and indices taken modulo $n$. Its periodic autocorrelation at shift $s$ is
 
@@ -44,6 +48,10 @@ For each $r=0,1,2$, count the indices satisfying $w_j-w_{j+s}\equiv r\pmod 3$ in
 
 In every row $N_1=N_2=N_0+2$. Since $\omega+\omega^2=-1$, the weighted sum $N_0+N_1\omega+N_2\omega^2$ equals $-2$ at every indicated shift. This proves the claim.
 
+## Comparison with earlier words
+
+Write $A,B$ for the displayed exponent words, with cyclic indices and exponents modulo three. Hamor's class 5 at length 38 is $(B(23j+17),-A(15j+1))$. In the data accompanying [2], the first length-41 row is $(A(j),-B(-j))$ and the 24th length-44 row is $(A(5j+18),B(5j+25))$, counting data rows from one. At 35, comparison with the 120 rows in [2] and the exhibited pairs in [3] and [4] found no match under word exchange, a common index multiplier coprime to the length, independent cyclic shifts and phases, simultaneous conjugation, and independent conjugate reversals. Whether the length-35 pair represents a previously unreported class remains undetermined.
+
 ## Discovery
 
 We used the compression described in [1, Sec. 4.3]. At lengths 35, 38 and 44 we grouped positions by residue modulo $d$, using $d=7,19,22$, respectively. Summing the complex entries in each column eliminates its internal ordering. Expanding the column products shows that the compressed autocorrelation at shift $t$ is the sum of the original autocorrelations over shifts congruent to $t$ modulo $d$. Thus the two compressed autocorrelations must sum to $-2n/d$ at every nonzero shift modulo $d$. We used this test to match column arrangements before restoring their internal orderings.
@@ -56,15 +64,23 @@ At length 41 both displayed words satisfy $w_j=w_{-j}$. They have exponent zero 
 
 Run `python check_note.py` alongside this TeX file to recompute the table from the eight printed words. In the Lean project, run `lake build`. The four theorems in the `Legendre` namespace are `found35`, `found38`, `found41` and `found44`. Both checks run on a CPU.
 
-## Reference
+## References
 
-[1] I. S. Kotsireas, H. Liu and A. Winterhof, *$k$-ary Legendre pairs* (2026). [arXiv:2611.31067v1](https://arxiv.org/abs/2611.31067v1)
+[1] I. S. Kotsireas, H. Liu and A. Winterhof, *k-ary Legendre pairs* (23 November 2026). [Source](https://arxiv.org/abs/2611.31067v1)
+
+[2] Erik-Josué Moreno-Mejía and Hugo Jiménez-Hernández, *Ternary Legendre pairs of lengths 35, 41 and 44* (25 November 2026). [Source](https://doi.org/10.5281/zenodo.24526883)
+
+[3] Qianghao Wu, *A ternary Legendre pair of length 35* (25 November 2026). [Source](https://doi.org/10.5281/zenodo.24531165)
+
+[4] the-omega-institute/trureturing, *Length-35 witness, GitHub issue 34543* (26 November 2026). [Source](https://github.com/the-omega-institute/trureturing/issues/34543)
+
+[5] Michael Hamor, *Length-38 census and certificates, version 1.2* (27 November 2026). [Source](https://doi.org/10.5281/zenodo.24601263)
 
 ---
 
 ## How the pairs were found
 
-I chose ternary Legendre pairs for this project because a proposed solution can be checked exactly. Before moving to an open length, I required the verifier to prove the published length-32 example in Lean and the search to recover a pair at that length. At length 38, I chose to relax the symmetry restrictions on the 19-column arrangements and use the RTX 4090 to exhaust the orderings within each candidate's columns. I then extended the investigation beyond lengths 35 and 38. I used AI assistance to implement the searches and formalize the verification.
+I chose ternary Legendre pairs for this project because a proposed solution can be checked exactly. Before searching at length 38, I required the verifier to prove the published length-32 example in Lean and the search to recover a pair at that length. At length 38, I chose to relax the symmetry restrictions on the 19-column arrangements and use the RTX 4090 to exhaust the orderings within each candidate's columns. I then extended the investigation beyond lengths 35 and 38. I used AI assistance to implement the searches and formalize the verification.
 
 At lengths 35, 38 and 44, grouping positions into columns made it possible to reject incompatible pairs before trying the orderings within each column. At length 41, reflection symmetry reduced the search to counting agreements at each shift.
 

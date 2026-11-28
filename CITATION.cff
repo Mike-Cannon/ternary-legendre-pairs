@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Please cite Mike Cannon's preprint when using these certificates."
 title: "Ternary Legendre pairs of lengths 35, 38, 41 and 44 (verification code)"
 type: software
-version: "1.0.0"
+version: "1.1.0"
 authors:
   - family-names: Cannon
     given-names: Mike
@@ -15,5 +15,5 @@ preferred-citation:
     - family-names: Cannon
       given-names: Mike
   year: 2026
-  doi: "10.5281/zenodo.24630538"
-  url: "https://doi.org/10.5281/zenodo.24630538"
+  doi: "10.5281/zenodo.24631477"
+  url: "https://doi.org/10.5281/zenodo.24631477"
